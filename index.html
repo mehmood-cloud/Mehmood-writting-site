@@ -6,53 +6,100 @@
   <meta name="description" content="Mehmood" />
   <title>Mehmood</title>
   <link rel="stylesheet" href="Style.css" />
-  <script defer src="/_vercel/insights/script.js"></script>
   <script>
     (function() {
-      if (localStorage.getItem('dark') === '1') document.documentElement.classList.add('dark');
       document.documentElement.style.setProperty('--base', [16,18,20][parseInt(localStorage.getItem('sz')||'0')] + 'px');
     })();
   </script>
 </head>
-<body>
+<body class="home">
 
-  <div class="controls-fixed">
-    <button class="ctrl-btn" id="theme-btn">theme</button>
-    <button class="ctrl-btn" id="size-btn">font</button>
-  </div>
+  <header class="home-header pixel-font">
+    <a class="home-brand" href="index.html">Mehmood</a>
+    <div class="home-nav">
+      <button class="ctrl-btn" id="size-btn" aria-label="Change text size">A+</button>
+    </div>
+  </header>
 
-  <strong class="site-name">Mehmood</strong>
+  <main>
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 class="hero-title pixel-font" id="hero-title">
+          <span>Think</span>
+          <span>Beyond</span>
+          <span>The Line</span>
+          <span>you</span>
+          <span>Drew</span>
+        </h1>
+        <p class="hero-quote">“The greeks had socrates, ya'all have me”</p>
+      </div>
+    </section>
 
-  <ul class="intro-points">
-    <li>Polymath</li>
-    <li>The Greeks had Socrates, Y'all have me</li>
-    <li class="no-dot">
-      <form class="suggest-form" action="https://formspree.io/f/mvzjbgoj" method="POST">
-        <div class="suggest-row">
-          <input class="suggest-input" type="text" name="suggestion" placeholder="any suggestions? opinions? thoughts?" required />
-          <button class="suggest-btn" type="submit">send</button>
+    <section class="home-writing" id="writings">
+      <h2 class="section-title">
+        <button class="minecraft-nameplate" id="writing-toggle" type="button" aria-expanded="true" aria-controls="writing-content">WRITING</button>
+      </h2>
+      <div class="home-writing-content" id="writing-content">
+        <div class="home-writing-content-inner">
+          <p class="section-subtitle">Each piece of writing is an attempt to make sense of a personal constraint articulated with clarity and precision so one can learn and find value</p>
+          <ul class="writing-list">
+            <li><a href="Short Essays/The New Normal.html">The New Normal</a></li>
+            <li><a href="Short Essays/Percision of words.html">Percision of words</a></li>
+          </ul>
         </div>
-      </form>
-    </li>
-  </ul>
+      </div>
+    </section>
 
-  <h2 class="section-title">Writings</h2>
-  <ul class="writing-list">
-    <li><a href="Short Essays/Visionary Marriage.html">Visionary Marriage</a></li>
-    <li><a href="Short Essays/You Dont Know What You Dont Know.html">You Don't Know What You Don't Know</a></li>
-  </ul>
+    <form class="suggest-form home-suggest" id="suggest-form">
+      <div class="suggest-row">
+        <input class="suggest-input" id="suggestion" type="text" name="suggestion" placeholder="any suggestions? opinions? thoughts?" maxlength="500" required />
+        <button class="suggest-btn" type="submit">send</button>
+      </div>
+      <p class="suggest-feedback" id="suggest-feedback" role="status" aria-live="polite"></p>
+    </form>
+  </main>
 
   <script>
     (function() {
       var sizes = [16, 18, 20], si = parseInt(localStorage.getItem('sz') || '0');
-      document.getElementById('theme-btn').addEventListener('click', function() {
-        var d = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('dark', d ? '1' : '0');
-      });
       document.getElementById('size-btn').addEventListener('click', function() {
         si = (si + 1) % sizes.length;
         localStorage.setItem('sz', si);
         document.documentElement.style.setProperty('--base', sizes[si] + 'px');
+      });
+
+      var writingToggle = document.getElementById('writing-toggle');
+      var writingContent = document.getElementById('writing-content');
+      writingToggle.addEventListener('click', function() {
+        var expanded = writingToggle.getAttribute('aria-expanded') === 'true';
+        writingToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        writingContent.classList.toggle('is-collapsed', expanded);
+        writingContent.setAttribute('aria-hidden', expanded ? 'true' : 'false');
+        writingContent.inert = expanded;
+      });
+
+      var form = document.getElementById('suggest-form');
+      var input = document.getElementById('suggestion');
+      var feedback = document.getElementById('suggest-feedback');
+
+      form.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+        feedback.textContent = 'Saving...';
+        try {
+          var response = await fetch('/api/forum', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ message: text })
+          });
+          var result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to save post.');
+          form.reset();
+          feedback.textContent = 'sent.';
+        } catch (error) {
+          feedback.textContent = error.message;
+        }
       });
     })();
   </script>

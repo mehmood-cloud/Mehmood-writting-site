@@ -8,7 +8,6 @@
   <script defer src="/_vercel/insights/script.js"></script>
   <script>
     (function() {
-      if (localStorage.getItem('dark') === '1') document.documentElement.classList.add('dark');
       document.documentElement.style.setProperty('--base', [16,18,20][parseInt(localStorage.getItem('sz')||'0')] + 'px');
     })();
   </script>
@@ -16,7 +15,6 @@
 <body>
 
   <div class="controls-fixed">
-    <button class="ctrl-btn" id="theme-btn">theme</button>
     <button class="ctrl-btn" id="size-btn">font</button>
   </div>
 
@@ -32,10 +30,6 @@
   <script>
     (function() {
       var sizes = [16, 18, 20], si = parseInt(localStorage.getItem('sz') || '0');
-      document.getElementById('theme-btn').addEventListener('click', function() {
-        var d = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('dark', d ? '1' : '0');
-      });
       document.getElementById('size-btn').addEventListener('click', function() {
         si = (si + 1) % sizes.length;
         localStorage.setItem('sz', si);

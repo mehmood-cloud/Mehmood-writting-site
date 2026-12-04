@@ -7,9 +7,6 @@
   <link rel="stylesheet" href="Style.css" />
   <script>
     (function() {
-      if (localStorage.getItem('dark') === '1' ||
-          (localStorage.getItem('dark') === null && matchMedia('(prefers-color-scheme:dark)').matches))
-        document.documentElement.classList.add('dark');
       var sz = parseInt(localStorage.getItem('sz') || '0');
       var sizes = [16, 18, 20];
       document.documentElement.style.setProperty('--base', sizes[sz] + 'px');
@@ -17,7 +14,7 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body class="writing-index">
   <div class="page">
     <a href="index.html" class="back">← Mehmood</a>
     <h1>Writing</h1>
@@ -25,13 +22,16 @@
 
     <ul class="writing-list">
       <li>
-        <a href="Short Essays/Idk What Should I write.html">Idk What Should I Write</a>
-        <span class="date">Jun 2026</span>
+        <a href="Short Essays/The New Normal.html">The New Normal</a>
+        <span class="date">Dec 2026</span>
+      </li>
+      <li>
+        <a href="Short Essays/Percision of words.html">Percision of words</a>
+        <span class="date">Dec 2026</span>
       </li>
     </ul>
 
     <footer class="foot">
-      <button class="ctrl-btn" id="theme-btn">◐ light / dark</button>
       <button class="ctrl-btn" id="size-btn">A+</button>
     </footer>
   </div>
@@ -40,11 +40,6 @@
     (function() {
       var sizes = [16, 18, 20];
       var si = parseInt(localStorage.getItem('sz') || '0');
-
-      document.getElementById('theme-btn').addEventListener('click', function() {
-        var d = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('dark', d ? '1' : '0');
-      });
 
       document.getElementById('size-btn').addEventListener('click', function() {
         si = (si + 1) % sizes.length;

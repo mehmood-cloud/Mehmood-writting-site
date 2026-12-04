@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The New Normal — Mehmood</title>
+  <link rel="stylesheet" href="../Style.css" />
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>
+    (function() {
+      document.documentElement.style.setProperty('--base', [16,18,20][parseInt(localStorage.getItem('sz')||'0')] + 'px');
+    })();
+  </script>
+</head>
+<body class="article-page">
+
+  <div class="controls-fixed">
+    <button class="ctrl-btn" id="size-btn">font</button>
+  </div>
+
+  <a href="../index.html" class="top-label">Home</a>
+
+  <h1 class="page-title">The New Normal</h1>
+  <p class="byline">Dec, 2026</p>
+
+  <article>
+  </article>
+
+  <div class="foot">
+    <a href="../index.html">← Mehmood</a>
+  </div>
+
+  <script>
+    (function() {
+      var sizes = [16, 18, 20], si = parseInt(localStorage.getItem('sz') || '0');
+      document.getElementById('size-btn').addEventListener('click', function() {
+        si = (si + 1) % sizes.length;
+        localStorage.setItem('sz', si);
+        document.documentElement.style.setProperty('--base', sizes[si] + 'px');
+      });
+    })();
+  </script>
+</body>
+</html>

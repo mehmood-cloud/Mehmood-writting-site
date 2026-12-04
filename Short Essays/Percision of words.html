@@ -3,30 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>You Don't Know What You Don't Know — Mehmood</title>
+  <title>Percision of words — Mehmood</title>
   <link rel="stylesheet" href="../Style.css" />
   <script defer src="/_vercel/insights/script.js"></script>
   <script>
     (function() {
-      if (localStorage.getItem('dark') === '1') document.documentElement.classList.add('dark');
       document.documentElement.style.setProperty('--base', [16,18,20][parseInt(localStorage.getItem('sz')||'0')] + 'px');
     })();
   </script>
 </head>
-<body>
+<body class="article-page">
 
   <div class="controls-fixed">
-    <button class="ctrl-btn" id="theme-btn">theme</button>
     <button class="ctrl-btn" id="size-btn">font</button>
   </div>
 
   <a href="../index.html" class="top-label">Home</a>
 
-  <h1 class="page-title">You Don't Know What You Don't Know</h1>
-  <p class="byline">you'll never know what you don't know</p>
+  <h1 class="page-title">Percision of words</h1>
+  <p class="byline">Dec, 2026</p>
 
   <article>
-    <p>This one's still cooking. Check back soon.</p>
   </article>
 
   <div class="foot">
@@ -36,10 +33,6 @@
   <script>
     (function() {
       var sizes = [16, 18, 20], si = parseInt(localStorage.getItem('sz') || '0');
-      document.getElementById('theme-btn').addEventListener('click', function() {
-        var d = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('dark', d ? '1' : '0');
-      });
       document.getElementById('size-btn').addEventListener('click', function() {
         si = (si + 1) % sizes.length;
         localStorage.setItem('sz', si);
