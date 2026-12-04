@@ -25,7 +25,10 @@
 /* ── Base ────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--bg); }
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -438,12 +441,47 @@ article h2 {
 }
 
 .home-hero {
+  position: relative;
   min-height: calc(100vh - 82px);
   display: flex;
   align-items: center;
   justify-content: flex-end;
   padding: 36px clamp(24px, 5vw, 72px) 76px;
   border-bottom: 1px solid rgba(255,255,255,.9);
+}
+
+.scroll-cue {
+  position: absolute;
+  left: clamp(24px, 5vw, 72px);
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,.8);
+  font-size: clamp(7px, .65vw, 9px);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.scroll-cue:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.scroll-cue:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+
+.scroll-cue-arrow {
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 160ms ease;
+}
+
+.scroll-cue:hover .scroll-cue-arrow,
+.scroll-cue:focus-visible .scroll-cue-arrow {
+  transform: translateY(3px);
 }
 
 .hero-copy {
@@ -644,9 +682,18 @@ article h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .hero-title span,
   .hero-quote {
     animation: none;
+  }
+
+  .scroll-cue,
+  .scroll-cue-arrow {
+    transition: none;
   }
 
   .home-writing .writing-list a,
