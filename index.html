@@ -27,6 +27,7 @@
     <a class="home-brand" href="index.html">Mehmood</a>
     <div class="home-nav">
       <button class="ctrl-btn" id="size-btn" aria-label="Change text size">A+</button>
+      <button class="ctrl-btn sound-toggle" id="sound-toggle" type="button" aria-label="Turn sound effects off" aria-pressed="true">SFX ON</button>
     </div>
   </header>
 
@@ -40,7 +41,7 @@
           <span>you</span>
           <span>Drew</span>
         </h1>
-        <p class="hero-quote">“The greeks had socrates, ya'all have me”</p>
+        <button class="hero-quote" id="hero-quote" type="button" aria-label="Play sound effect for quote: The greeks had socrates, ya'all have me">“The greeks had socrates, ya'all have me”</button>
       </div>
       <a class="scroll-cue pixel-font" href="#writings">
         <span>MORE BELOW</span>
@@ -76,6 +77,49 @@
 
   <script>
     (function() {
+      var soundToggle = document.getElementById('sound-toggle');
+      var soundEnabled = localStorage.getItem('sfx') !== 'off';
+      var soundPlayers = Object.create(null);
+      var villagerIndex = 0;
+
+      function playSound(name) {
+        if (!soundEnabled) return;
+        var audio = soundPlayers[name];
+        if (!audio) {
+          audio = new Audio('assets/sfx/' + name + '.mp3');
+          audio.volume = 0.28;
+          soundPlayers[name] = audio;
+        }
+        audio.pause();
+        audio.currentTime = 0;
+        audio.play().catch(function(error) {
+          console.warn('Unable to play sound effect:', name, error);
+        });
+      }
+
+      function updateSoundToggle() {
+        soundToggle.textContent = soundEnabled ? 'SFX ON' : 'SFX OFF';
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        soundToggle.setAttribute('aria-label', soundEnabled ? 'Turn sound effects off' : 'Turn sound effects on');
+      }
+
+      updateSoundToggle();
+      soundToggle.addEventListener('click', function() {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem('sfx', soundEnabled ? 'on' : 'off');
+        updateSoundToggle();
+        if (soundEnabled) playSound('xp');
+      });
+
+      document.querySelector('.scroll-cue').addEventListener('click', function() {
+        villagerIndex = (villagerIndex % 3) + 1;
+        playSound('villager-' + villagerIndex);
+      });
+
+      document.getElementById('hero-quote').addEventListener('click', function() {
+        playSound('xp');
+      });
+
       var sizes = [16, 18, 20], si = parseInt(localStorage.getItem('sz') || '0');
       document.getElementById('size-btn').addEventListener('click', function() {
         si = (si + 1) % sizes.length;
@@ -87,6 +131,7 @@
       var writingContent = document.getElementById('writing-content');
       writingToggle.addEventListener('click', function() {
         var expanded = writingToggle.getAttribute('aria-expanded') === 'true';
+        playSound(expanded ? 'chest-close' : 'chest-open');
         writingToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
         writingContent.classList.toggle('is-collapsed', expanded);
         writingContent.setAttribute('aria-hidden', expanded ? 'true' : 'false');
@@ -132,6 +177,7 @@
           form.reset();
           resizeMessage();
           feedback.textContent = 'Thanks — your feedback was sent.';
+          playSound('xp');
         } catch (error) {
           feedback.textContent = error.message || 'Unable to send feedback.';
         } finally {

@@ -446,6 +446,10 @@ article h2 {
   color: #fff;
 }
 
+.home-nav .sound-toggle {
+  font-size: 8px;
+}
+
 .home-hero {
   position: relative;
   min-height: calc(100vh - 82px);
@@ -538,7 +542,19 @@ article h2 {
   font-size: clamp(14px, 1.25vw, 18px);
   line-height: 1.6;
   text-align: right;
+  font-family: inherit;
+  background: transparent;
+  cursor: pointer;
   animation: hero-line-in 520ms cubic-bezier(.2,.8,.2,1) 280ms both;
+}
+
+.hero-quote:hover {
+  background: rgba(255,255,255,.08);
+}
+
+.hero-quote:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
 .hero-quote::before {
