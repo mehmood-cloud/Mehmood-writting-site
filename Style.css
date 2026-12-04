@@ -120,20 +120,25 @@ a:hover { text-decoration: underline; }
 .intro-points .no-dot { margin-top: 14px; }
 .suggest-form { margin: 2px 0 0 0; display: block; }
 .suggest-row { display: flex; gap: 10px; align-items: center; }
-.suggest-input {
+.suggest-message {
   flex: 1;
-  max-width: 300px;
-  background: none;
-  border: none;
+  min-width: 0;
+  max-width: 480px;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
   border-bottom: 1px solid var(--border);
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  background: none;
   color: var(--text);
   font-family: inherit;
   font-size: calc(var(--base) * 0.85);
-  padding: 3px 0;
-  outline: none;
+  line-height: 1.5;
 }
-.suggest-input::placeholder { color: var(--muted); }
-.suggest-input:focus { border-bottom-color: var(--accent); }
+.suggest-message::placeholder { color: var(--muted); }
+.suggest-message:focus { border-bottom-color: var(--accent); }
 .suggest-btn {
   background: none;
   border: none;
@@ -144,6 +149,7 @@ a:hover { text-decoration: underline; }
   cursor: pointer;
 }
 .suggest-btn:hover { color: var(--text); }
+.suggest-btn:disabled { cursor: wait; opacity: .6; }
 .suggest-feedback {
   color: var(--muted);
   font-size: calc(var(--base) * 0.75);
@@ -708,13 +714,15 @@ article h2 {
   padding: 0 clamp(24px, 5vw, 72px) 80px;
 }
 
-.home-suggest .suggest-input {
-  max-width: 480px;
+.home-suggest .suggest-message {
   border-bottom-color: rgba(255,255,255,.6);
   color: #fff;
 }
 
-.home-suggest .suggest-input::placeholder,
+.home-suggest .suggest-message::placeholder {
+  color: rgba(255,255,255,.75);
+}
+
 .home-suggest .suggest-btn,
 .home-suggest .suggest-feedback {
   color: rgba(255,255,255,.75);

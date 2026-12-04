@@ -63,9 +63,11 @@
       </div>
     </section>
 
-    <form class="suggest-form home-suggest" id="suggest-form">
+    <form class="suggest-form home-suggest" id="suggest-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="99849666-8ecf-4336-aeed-37b51bf24cd6" />
       <div class="suggest-row">
-        <input class="suggest-input" id="suggestion" type="text" name="suggestion" placeholder="any suggestions? opinions? thoughts?" maxlength="500" required />
+        <label class="sr-only" for="suggestion">Your feedback</label>
+        <textarea class="suggest-message" id="suggestion" name="message" rows="1" placeholder="any suggestions? opinions? thoughts?" maxlength="500" required></textarea>
         <button class="suggest-btn" type="submit">send</button>
       </div>
       <p class="suggest-feedback" id="suggest-feedback" role="status" aria-live="polite"></p>
@@ -92,26 +94,48 @@
       });
 
       var form = document.getElementById('suggest-form');
-      var input = document.getElementById('suggestion');
       var feedback = document.getElementById('suggest-feedback');
+      var submitButton = form.querySelector('button[type="submit"]');
+      var messageInput = form.querySelector('textarea[name="message"]');
+
+      function resizeMessage() {
+        messageInput.style.height = 'auto';
+        messageInput.style.height = (messageInput.scrollHeight + 1) + 'px';
+      }
+
+      messageInput.addEventListener('input', resizeMessage);
+      resizeMessage();
 
       form.addEventListener('submit', async function(event) {
         event.preventDefault();
-        var text = input.value.trim();
-        if (!text) return;
-        feedback.textContent = 'Saving...';
+        feedback.textContent = 'Sending...';
+        submitButton.disabled = true;
         try {
-          var response = await fetch('/api/forum', {
+          var response = await fetch(form.action, {
             method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ message: text })
+            headers: {
+              'content-type': 'application/json',
+              'accept': 'application/json'
+            },
+            body: JSON.stringify(Object.fromEntries(new FormData(form)))
           });
-          var result = await response.json();
-          if (!response.ok) throw new Error(result.error || 'Unable to save post.');
+          var responseText = await response.text();
+          var result;
+          try {
+            result = JSON.parse(responseText);
+          } catch {
+            throw new Error('Web3Forms returned a non-JSON response (HTTP ' + response.status + ').');
+          }
+          var resultMessage = result && (result.message || (result.body && result.body.message) || result.error);
+          if (!response.ok || !result || result.success !== true)
+            throw new Error(resultMessage || 'Web3Forms did not accept the feedback. Please try again.');
           form.reset();
-          feedback.textContent = 'sent.';
+          resizeMessage();
+          feedback.textContent = 'Thanks — your feedback was sent.';
         } catch (error) {
-          feedback.textContent = error.message;
+          feedback.textContent = error.message || 'Unable to send feedback.';
+        } finally {
+          submitButton.disabled = false;
         }
       });
     })();
